@@ -1,6 +1,10 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
+import DataSource from 'devextreme/data/data_source';
+import CustomStore from 'devextreme/data/custom_store';
+import { firstValueFrom } from 'rxjs';
+
 import {
   DxButtonComponent,
   DxDataGridComponent,
@@ -49,6 +53,15 @@ export class CriarNotaFiscalComponent implements OnInit {
 
   clientes: any[] = [];
   produtos: Produto[] = [];
+
+  // Implementado para popular o campo CLIENTE ao abrir a página de criar NF
+  clientesDataSource = new DataSource({
+    store: new CustomStore({
+      key: 'codigo',
+      loadMode: 'raw',
+      load: () => firstValueFrom(this.clienteService.listar()),
+    }),
+  });
 
   constructor(
     private changeDetectorRef: ChangeDetectorRef,

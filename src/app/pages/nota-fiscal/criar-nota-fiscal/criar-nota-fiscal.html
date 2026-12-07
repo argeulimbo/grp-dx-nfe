@@ -46,15 +46,18 @@
         <!-- SelectBox de Cliente -->
         <div *dxTemplate="let data of 'clienteSelectTemplate'">
           <dx-select-box class="clientes-select-box"
+                         /*
+                         Alterado o dataSource para -> clientesDataSource
                          [dataSource]="clientes"
+                         */
+                         [dataSource]="clientesDataSource"
                          displayExpr="nome"
                          valueExpr="codigo"
                          [(value)]="nota.codigoCliente"
                          [searchEnabled]="true"
                          searchMode="contains"
                          placeholder="Digite para buscar o cliente..."
-                         noDataText="Nenhum cliente encontrado"
-          >
+                         noDataText="Nenhum cliente encontrado">
           </dx-select-box>
         </div>
       </dx-form>
