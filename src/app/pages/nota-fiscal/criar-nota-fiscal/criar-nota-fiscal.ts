@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 import DataSource from 'devextreme/data/data_source';
@@ -63,6 +63,18 @@ export class CriarNotaFiscalComponent implements OnInit {
     }),
   });
 
+  produtosDataSource = new DataSource({
+    store: new CustomStore({
+      key: 'codigo',
+      loadMode: 'raw',
+      load: () => firstValueFrom(this.produtoService.listar()),
+      byKey: async (key) => {
+        const produtos = await firstValueFrom(this.produtoService.listar());
+        return produtos.find((p) => p.codigo == key);
+      },
+    }),
+  });
+
   constructor(
     private changeDetectorRef: ChangeDetectorRef,
     private clienteService: ClienteService,
@@ -89,7 +101,7 @@ export class CriarNotaFiscalComponent implements OnInit {
     });
   }
 
-  setProdutoValue = (newData: any, value: any): void => {
+  setProdutoValue = async (newData: any, value: any): Promise<void> => {
     newData.codigoProduto = value;
     const prod = this.produtos.find((p) => p.codigo == value || p.id == value);
     if (prod) {

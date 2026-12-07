@@ -46,10 +46,6 @@
         <!-- SelectBox de Cliente -->
         <div *dxTemplate="let data of 'clienteSelectTemplate'">
           <dx-select-box class="clientes-select-box"
-                         /*
-                         Alterado o dataSource para -> clientesDataSource
-                         [dataSource]="clientes"
-                         */
                          [dataSource]="clientesDataSource"
                          displayExpr="nome"
                          valueExpr="codigo"
@@ -66,7 +62,6 @@
 
       <!-- Tabela de Itens (Fora do Form) -->
       <h3>Itens</h3>
-
       <dx-data-grid
         [dataSource]="nota.itens"
         [showBorders]="true"
@@ -83,7 +78,12 @@
 
         <!-- Select Produto -->
         <dxi-column dataField="codigoProduto" caption="Produto" [setCellValue]="setProdutoValue">
-          <dxo-lookup [dataSource]="produtos" displayExpr="descricao" valueExpr="codigo" searchMode="contains"></dxo-lookup>
+          <dxo-lookup
+          [dataSource]="$any(produtosDataSource)"
+          displayExpr="descricao"
+          valueExpr="codigo"
+          searchMode="contains">
+          </dxo-lookup>
         </dxi-column>
 
         <!-- Valor Unitário -->
@@ -95,6 +95,7 @@
         </dxi-column>
 
       </dx-data-grid>
+
 
       <br />
 
