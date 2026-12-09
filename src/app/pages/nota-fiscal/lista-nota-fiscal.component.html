@@ -26,9 +26,17 @@
     <!-- Listagem de nota-fiscal -->
     <section class="nota-fiscal-lista">
       <dx-data-grid
-      [dataSource]="notas"
+      [dataSource]="notasDataSource"
       keyExpr="id"
       [showBorders]="false">
+        <dxo-data-grid-editing
+        [allowUpdating]="true"
+        [allowAdding]="true"
+        [allowDeleting]="true"
+        mode="popup"
+        >
+        </dxo-data-grid-editing>
+
 
         <dxi-column dataField="numero" caption="Número"></dxi-column>
         <dxi-column dataField="codigoCliente" caption="Cliente"
@@ -42,38 +50,6 @@
         <!-- Nome + Código -->
         <div *dxTemplate="let cell of 'clienteCellTemplate'">
           <span>{{ cell.data.cliente?.codigo }} - {{ cell.data.cliente?.nome }}</span>
-        </div>
-
-<!--        &lt;!&ndash; Valor Nota &ndash;&gt;-->
-<!--        <dxi-column caption="Valor Total"-->
-<!--          caption="Valor Total"-->
-<!--          dataType="number"-->
-<!--          [calculateCellValue]="calcularValorTotal"-->
-<!--          [format]="{ type: 'currency', currency: 'BRL', precision: 2 }"-->
-<!--          alignment="right">-->
-<!--        </dxi-column>-->
-
-        <!-- Ações -->
-        <dxi-column caption="Ações" cellTemplate="acoesTemplate" [width]="120" [allowSorting]="false"></dxi-column>
-        <div *dxTemplate="let cell of 'acoesTemplate'">
-          <!-- BT Edit -->
-          <dx-button
-            icon="edit"
-            type="default"
-            stylingMode="text"
-            hint="Editar"
-            [routerLink]="['/nfe/notas/edit', cell.data.numero]">
-          </dx-button>
-
-          <!-- BT Excluir -->
-          <dx-button
-            icon="trash"
-            type="default"
-            stylingMode="text"
-            hint="Excluir"
-            (onClick)="excluirNota(cell.data.numero)">
-          </dx-button>
-
         </div>
       </dx-data-grid>
     </section>

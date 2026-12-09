@@ -1,13 +1,16 @@
-import { Component, OnInit } from '@angular/core';
-import { DxButtonComponent, DxDataGridComponent, DxTextBoxComponent, DxTemplateDirective, DxToastModule, DxDataGridModule } from 'devextreme-angular';
-import { RouterLink } from '@angular/router';
-import { ClienteService } from '../../shared/services/cliente.service';
-import { DxiColumnComponent } from 'devextreme-angular/ui/nested';
-import notify from 'devextreme/ui/notify';
-import { confirm } from 'devextreme/ui/dialog';
-import { HttpErrorResponse } from '@angular/common/http';
+import { Component } from '@angular/core';
 import { lastValueFrom } from 'rxjs';
+
+import { DxButtonComponent,
+  DxDataGridComponent,
+  DxTextBoxComponent,
+  DxToastModule,
+  DxDataGridModule
+} from 'devextreme-angular';
+
 import { CustomStore } from 'devextreme/common/data';
+import { DxiColumnComponent } from 'devextreme-angular/ui/nested';
+import { ClienteService } from '../../shared/services/cliente.service';
 
 @Component({
   imports: [
@@ -25,7 +28,6 @@ import { CustomStore } from 'devextreme/common/data';
 export class ListaClienteComponent {
 
   clientesDataSource: CustomStore;
-  clientes: any[] = [];
 
   constructor(
     private clienteService: ClienteService

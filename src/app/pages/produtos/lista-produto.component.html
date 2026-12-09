@@ -26,35 +26,20 @@
     <!-- Listagem de produto -->
     <section class="produto-lista">
       <dx-data-grid
-        [dataSource]="produtos"
+        [dataSource]="produtosDataSource"
         keyExpr="codigo"
         [showBorders]="false">
+          <dxo-data-grid-editing
+            [allowUpdating]="true"
+            [allowAdding]="true"
+            [allowDeleting]="true"
+            mode="popup"
+          >
+          </dxo-data-grid-editing>
 
         <dxi-column dataField="codigo" caption="Código"></dxi-column>
         <dxi-column dataField="descricao"  caption="Descrição"></dxi-column>
         <dxi-column dataField="valorUnitario" caption="Valor Unitário"></dxi-column>
-
-        <!-- Ações -->
-        <dxi-column caption="Ações" cellTemplate="acoesTemplate" [width]="120" [allowSorting]="false"></dxi-column>
-        <div *dxTemplate="let cell of 'acoesTemplate'">
-          <!-- BT Edit -->
-          <dx-button
-            icon="edit"
-            type="default"
-            stylingMode="text"
-            hint="Editar"
-            [routerLink]="['/nfe/produtos/edit', cell.data.codigo]">
-          </dx-button>
-
-          <!-- BT Excluir -->
-          <dx-button
-            icon="trash"
-            type="default"
-            stylingMode="text"
-            hint="Excluir"
-            (onClick)="excluirProduto(cell.data.codigo)">
-          </dx-button>
-        </div>
 
       </dx-data-grid>
     </section>
