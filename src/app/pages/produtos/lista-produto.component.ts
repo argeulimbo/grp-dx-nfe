@@ -10,7 +10,7 @@ import { DxiColumnComponent } from 'devextreme-angular/ui/nested';
 import notify from 'devextreme/ui/notify';
 import { confirm } from 'devextreme/ui/dialog';
 import { RouterLink } from '@angular/router';
-import { ProdutoService } from '../../../shared/services/produto.service';
+import { ProdutoService } from '../../shared/services/produto.service';
 import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({

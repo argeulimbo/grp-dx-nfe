@@ -10,11 +10,11 @@ import { HomeComponent } from './pages/home/home.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 import { TasksComponent } from './pages/tasks/tasks.component';
 
-import { ListaNotaFiscalComponent } from './pages/nota-fiscal/lista-nota-fiscal.component/lista-nota-fiscal.component';
-import { ListaClienteComponent } from './pages/clientes/lista-cliente.component/lista-cliente.component';
-import { ListaProdutoComponent } from './pages/produtos/lista-produto.component/lista-produto.component';
+import { ListaNotaFiscalComponent } from './pages/nota-fiscal/lista-nota-fiscal.component';
+import { ListaClienteComponent } from './pages/clientes/lista-cliente.component';
+import { ListaProdutoComponent } from './pages/produtos/lista-produto.component';
 
-/* ROTAS Antigas 
+/* ROTAS Antigas
 
 NotaFiscal
 import { CriarNotaFiscalComponent } from './pages/nota-fiscal/criar-nota-fiscal/criar-nota-fiscal';
@@ -24,7 +24,7 @@ Cliente
 import { CriarCliente } from './pages/clientes/criar-cliente/criar-cliente';
 import { EditarClienteComponent } from './pages/clientes/editar-cliente/editar-cliente';
 
-Produto 
+Produto
 import { CriarProduto } from './pages/produtos/criar-produto/criar-produto';
 import { EditarProdutoComponent } from './pages/produtos/editar-produto/editar-produto';
 

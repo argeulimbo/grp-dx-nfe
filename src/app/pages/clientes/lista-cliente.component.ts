@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
   DxButtonComponent,
   DxDataGridComponent,
@@ -7,11 +7,13 @@ import {
   DxToastModule,
 } from 'devextreme-angular';
 import { RouterLink } from '@angular/router';
-import { ClienteService } from '../../../shared/services/cliente.service';
+import { ClienteService } from '../../shared/services/cliente.service';
 import { DxiColumnComponent } from 'devextreme-angular/ui/nested';
 import notify from 'devextreme/ui/notify';
 import { confirm } from 'devextreme/ui/dialog';
 import { HttpErrorResponse } from '@angular/common/http';
+import { lastValueFrom } from 'rxjs';
+import { CustomStore } from 'devextreme/common/data';
 
 @Component({
   imports: [
@@ -27,22 +29,23 @@ import { HttpErrorResponse } from '@angular/common/http';
   styleUrl: './lista-cliente.component.scss',
   templateUrl: './lista-cliente.component.html',
 })
-export class ListaClienteComponent implements OnInit {
+export class ListaClienteComponent {
+
+  clientesDataSource: CustomStore;
   clientes: any[] = [];
 
   constructor(
-    private changeDetectorRef: ChangeDetectorRef,
-    private clienteService: ClienteService,
-  ) {}
-
-  ngOnInit(): void {
-    this.listarClientes();
+    private clienteService: ClienteService
+  ) {
+    this.clientesDataSource = new CustomStore({
+      key: 'codigo',
+      load: () => lastValueFrom(this.clienteService.listar()),
+    });
   }
 
   listarClientes(): void {
     this.clienteService.listar().subscribe((clientes) => {
       this.clientes = clientes;
-      this.changeDetectorRef.detectChanges();
     });
   }
 

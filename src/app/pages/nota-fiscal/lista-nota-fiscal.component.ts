@@ -7,12 +7,12 @@ import {
   DxTemplateDirective,
   DxToastModule,
 } from 'devextreme-angular';
-import { NotaFiscal } from '../../documentos/documentos';
+import { NotaFiscal } from '../documentos/documentos';
 import notify from 'devextreme/ui/notify';
 import { confirm } from 'devextreme/ui/dialog';
 
 import { RouterLink } from '@angular/router';
-import { NotaFiscalService } from '../../../shared/services/notaFiscal.service';
+import { NotaFiscalService } from '../../shared/services/notaFiscal.service';
 import { DxiColumnComponent } from 'devextreme-angular/ui/nested';
 
 @Component({
