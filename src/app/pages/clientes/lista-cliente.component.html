@@ -29,12 +29,22 @@
         [dataSource]="clientesDataSource"
         keyExpr="codigo"
         [showBorders]="false">
+
+        <!-- Data-Grid-Editing para PopUp -->
           <dxo-data-grid-editing
+          class="popup-edit"
             [allowUpdating]="true"
             [allowAdding]="true"
             [allowDeleting]="true"
             mode="popup"
           >
+            <dxo-popup
+              [showTitle]="true"
+              title="Editar Cliente"
+              [width]="600"
+              [height]="300"
+            ></dxo-popup>
+
           </dxo-data-grid-editing>
 
         <dxi-column dataField="codigo" caption="Código"></dxi-column>
