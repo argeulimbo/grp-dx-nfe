@@ -9,15 +9,14 @@ import { DxButtonComponent,
 } from 'devextreme-angular';
 
 import { CustomStore } from 'devextreme/common/data';
-import { DxiColumnComponent } from 'devextreme-angular/ui/nested';
 import { ClienteService } from '../../shared/services/cliente.service';
+import notify from 'devextreme/ui/notify';
 
 @Component({
   imports: [
     DxButtonComponent,
     DxDataGridComponent,
     DxTextBoxComponent,
-    DxiColumnComponent,
     DxToastModule,
     DxDataGridModule
 ],
@@ -35,6 +34,26 @@ export class ListaClienteComponent {
     this.clientesDataSource = new CustomStore({
       key: 'codigo',
       load: () => lastValueFrom(this.clienteService.listar()),
+
+      insert: async (values) => {
+        const msg = await lastValueFrom(this.clienteService.criar(values));
+        notify(msg, 'success', 4000);
+        return values;
+      },
+
+      update: async (key, values) => {
+        const atual = await lastValueFrom(this.clienteService.buscarPorCodigo(key));
+        const atualizado = { ...atual, ...values };
+        const msg = await lastValueFrom(this.clienteService.editarCliente(key, atualizado));
+        notify(msg, 'success', 4000);
+        return atualizado;
+      },
+
+      remove: async (key) => {
+        const msg = await lastValueFrom(this.clienteService.excluir(key));
+        notify(msg, 'success', 4000);
+      }
+
     });
   }
 

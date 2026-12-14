@@ -8,7 +8,6 @@ import { DxButtonComponent,
          DxDataGridModule
         } from 'devextreme-angular';
 
-import { DxiColumnComponent } from 'devextreme-angular/ui/nested';
 import { NotaFiscalService } from '../../shared/services/notaFiscal.service';
 import { CustomStore } from 'devextreme/common/data';
 import { lastValueFrom } from 'rxjs';
@@ -18,7 +17,6 @@ import { lastValueFrom } from 'rxjs';
     DxButtonComponent,
     DxTextBoxComponent,
     DxDataGridComponent,
-    DxiColumnComponent,
     DxToastModule,
     DxTemplateDirective,
     DxDataGridModule

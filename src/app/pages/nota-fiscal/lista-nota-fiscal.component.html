@@ -46,14 +46,14 @@
         </dxo-data-grid-editing>
 
 
-        <dxi-column dataField="numero" caption="Número"></dxi-column>
-        <dxi-column dataField="codigoCliente" caption="Cliente"
-                    cellTemplate="clienteCellTemplate"></dxi-column>
-        <dxi-column dataField="dataEmissao" caption="Emissão"
+        <dxi-data-grid-column dataField="numero" caption="Número"></dxi-data-grid-column>
+        <dxi-data-grid-column dataField="codigoCliente" caption="Cliente"
+                    cellTemplate="clienteCellTemplate"></dxi-data-grid-column>
+        <dxi-data-grid-column dataField="dataEmissao" caption="Emissão"
                     editorType="dxDateBox"
                     dataType="date"
                     format="dd/MM/yyyy">
-        </dxi-column>
+        </dxi-data-grid-column>
 
         <!-- Nome + Código -->
         <div *dxTemplate="let cell of 'clienteCellTemplate'">
