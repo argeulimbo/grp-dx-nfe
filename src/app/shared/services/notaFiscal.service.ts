@@ -24,11 +24,11 @@ export class NotaFiscalService {
     return this.http.get<NotaFiscal>(`${this.API}/${numero}`);
   }
 
-  criar(nota: NotaFiscal): Observable<string> {
+  criar(nota: Omit<NotaFiscal, 'dataEmissao'>): Observable<string> {
     return this.http.post(this.API, nota, { responseType: 'text' });
   }
 
-  salvar(numeroNotaURL: string, nota: NotaFiscal): Observable<string> {
+  salvar(numeroNotaURL: string, nota: Omit<NotaFiscal, 'dataEmissao'>): Observable<string> {
     return this.http.put(`${this.API}/${numeroNotaURL}`, nota, {
       responseType: 'text'
     });

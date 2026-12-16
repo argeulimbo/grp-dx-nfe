@@ -10,8 +10,40 @@
       icon="plus"
       type="default"
       stylingMode="contained"
+      (onClick)="abrirNovaNota()"
       ></dx-button>
+
+      <dx-popup
+      [(visible)]="popupVisivel"
+      title="Nota Fiscal"
+      [width]="600"
+      height="auto"
+      [showCloseButton]="true">
+      <div *dxTemplate="let data of 'content'">
+        <dx-form [formData]="nota">
+          <dxi-item dataField="numero" [label]="{ text: 'Número' }">
+            <dxi-validation-rule type="required" message="Informe o número da nota"></dxi-validation-rule>
+          </dxi-item>
+
+          <dxi-item
+            dataField="codigoCliente"
+            editorType="dxSelectBox"
+            [label]="{ text: 'Cliente' }"
+            [editorOptions]="{
+              dataSource: clientesDataSource,
+              valueExpr: 'codigo',
+              displayExpr: 'nome',
+              placeholder: 'Selecione o cliente',
+              searchEnabled: true
+            }"
+          >
+            <dxi-validation-rule type="required" message="Selecione o Cliente"></dxi-validation-rule>
+          </dxi-item>
+        </dx-form>
+      </div>
+      </dx-popup>
     </section>
+
 
     <!-- Filtro nota-fiscal -->
     <section class="search">
@@ -30,10 +62,9 @@
       keyExpr="id"
       [showBorders]="false">
         <dxo-data-grid-editing
-        [allowUpdating]="true"
-        [allowAdding]="true"
         [allowDeleting]="true"
-        mode="popup"
+        [confirmDelete]="true"
+        mode="row"
         >
           <dxo-popup
             [showTitle]="true"
@@ -58,6 +89,12 @@
         <!-- Nome + Código -->
         <div *dxTemplate="let cell of 'clienteCellTemplate'">
           <span>{{ cell.data.cliente?.codigo }} - {{ cell.data.cliente?.nome }}</span>
+        </div>
+
+        <!-- Botoes -->
+        <div class="botoes-popup">
+          <dx-button text="Cancelar" (onClick)="popupVisivel = false"></dx-button>
+          <dx-button text="Salvar" type="default" (onClick)="salvar()"></dx-button>
         </div>
       </dx-data-grid>
     </section>
