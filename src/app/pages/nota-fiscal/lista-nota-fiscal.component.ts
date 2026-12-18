@@ -1,13 +1,24 @@
-import { ClienteService } from './../../shared/services/cliente.service';
 import { Component, ViewChild } from '@angular/core';
+import { DxButtonComponent,
+         DxTextBoxComponent,
+         DxDataGridComponent,
+         DxTemplateDirective,
+         DxToastModule,
+         DxDataGridModule,
+         DxPopupComponent,
+         DxFormComponent,
+         DxFormModule
+} from 'devextreme-angular';
 
-import { DxButtonComponent, DxTextBoxComponent, DxDataGridComponent, DxTemplateDirective, DxToastModule, DxDataGridModule, DxPopupComponent, DxFormComponent, DxFormModule } from 'devextreme-angular';
-
+import { Produto } from '../documentos/documentos';
+import { ClienteService } from './../../shared/services/cliente.service';
 import { NotaFiscalService } from '../../shared/services/notaFiscal.service';
+import { ProdutoService } from '../../shared/services/produto.service';
 import { CustomStore } from 'devextreme/common/data';
 import { HttpErrorResponse } from '@angular/common/http';
 import { lastValueFrom } from 'rxjs';
 import notify from 'devextreme/ui/notify';
+
 
 @Component({
   imports: [
@@ -36,9 +47,17 @@ export class ListaNotaFiscalComponent {
   //Clientes
   clientesDataSource: CustomStore;
 
+  //Produtos
+  produtos: Produto[] = [];
+
+  @ViewChild('grid') grid!: DxDataGridComponent;
+  @ViewChild('formNota') form!: DxFormComponent;
+  @ViewChild('gridItens') gridItens!: DxDataGridComponent;
+
   constructor(
     private notaFiscalService: NotaFiscalService,
-    private clienteService: ClienteService
+    private clienteService: ClienteService,
+    private produtoService: ProdutoService
   ) {
     this.notasDataSource = new CustomStore({
       key: 'numero',
@@ -54,6 +73,7 @@ export class ListaNotaFiscalComponent {
       loadMode: 'raw',
       load: () => lastValueFrom(this.clienteService.listar()),
     });
+    this.produtoService.listar().subscribe((lista) => (this.produtos = lista));
   }
 
   private criarNotaVazia() {
@@ -70,11 +90,24 @@ export class ListaNotaFiscalComponent {
     this.popupVisivel = true;
   }
 
-  @ViewChild('grid') grid!: DxDataGridComponent;
-  @ViewChild('formNota') form!: DxFormComponent;
+  valorUnitario = (item: any): number =>
+    this.produtos.find((p) => p.codigo === item.codigoProduto)?.valorUnitario ?? 0;
 
-  salvar(): void {
+  valorTotalItem = (item: any): number =>
+    this.valorUnitario(item) * (item.quantidade ?? 0);
+
+  get totalNota(): number {
+    return this.nota.itens.reduce((soma, item) => soma + this.valorTotalItem(item), 0);
+  }
+
+  async salvar(): Promise<void> {
+    await this.gridItens.instance.saveEditData();
     if (!this.form.instance.validate().isValid) {
+      return;
+    }
+
+    if (this.nota.itens.length === 0) {
+      notify('Adicione ao menos um item', 'error', 4000);
       return;
     }
 
@@ -90,7 +123,6 @@ export class ListaNotaFiscalComponent {
         error: (erro) => this.aoFalhar(erro),
       });
     }
-
   }
 
   private aoSalvar(mensagem: string): void {
@@ -105,5 +137,4 @@ export class ListaNotaFiscalComponent {
     : 'Erro inesperado ao salvar nota fiscal';
     notify(mensagem, 'error', 4000);
   }
-
 }
